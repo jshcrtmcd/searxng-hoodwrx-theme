@@ -1,0 +1,19 @@
+# /opt/searxng/docker-compose.override.yml  (use together with docker-compose.yml: -f both)
+services:
+  searxng:
+    environment:
+      - PYTHONPATH=/etc/searxng        # lets SearXNG import pm_theme/ from the config dir
+    depends_on:
+      - gluetun
+  gluetun:
+    image: docker.io/qmcgaw/gluetun:latest
+    container_name: gluetun
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    env_file: ./gluetun.env            # VPN provider creds live here, not in compose
+    environment:
+      - HTTPPROXY=on                   # HTTP proxy on :8888 *inside* the compose network only
+      - HTTPPROXY_LISTENING_ADDRESS=:8888

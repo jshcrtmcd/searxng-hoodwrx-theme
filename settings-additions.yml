@@ -1,0 +1,17 @@
+
+# ---- added for HoodWRX theme + VPN toggle ----
+ui:
+  default_theme: simple
+  center_alignment: true
+  theme_args:
+    simple_style: dark
+outgoing:
+  networks:
+    vpn:
+      proxies:
+        all://:
+          - http://gluetun:8888      # gluetun's built-in HTTP proxy (HTTPPROXY=on)
+      retries: 0
+plugins:
+  pm_theme.plugin.SXNGPlugin:
+    active: true

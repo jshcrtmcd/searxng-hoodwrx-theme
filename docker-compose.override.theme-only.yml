@@ -1,0 +1,5 @@
+# Stage 1: theme only. Save as /opt/searxng/docker-compose.override.yml
+services:
+  searxng:
+    environment:
+      - PYTHONPATH=/etc/searxng
